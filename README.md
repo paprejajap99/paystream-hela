@@ -1,56 +1,85 @@
 # PayStream
 
-PayStream is a real-time payroll streaming system built on HeLa Testnet. It allows HR to deposit HLUSD into a treasury and create continuous salary streams for employees. Instead of receiving salary once a month, employees earn HLUSD in real time and can withdraw their earnings at any point.
+**Demo Video:** https://youtu.be/Qjwum-9LZ2c
 
-All payments are handled directly by a smart contract. There are no intermediaries. Tax is automatically deducted during withdrawal and stored in a tax vault which can later be claimed by the HR admin.
+PayStream is designed so that each deployed smart contract represents the payroll system of a single organization. When the contract is deployed on HeLa Testnet, the wallet that deploys it automatically becomes the contract owner (HR). This owner address is permanently stored on-chain and only that wallet can perform administrative actions such as depositing funds, creating salary streams, pausing payments, and managing the tax vault. This is enforced directly by the smart contract and cannot be bypassed by the frontend.
 
-This project demonstrates real-time on-chain payroll using native HLUSD on HeLa Testnet.
+Because of this architecture, only the deploying wallet acts as HR for that specific deployment. Other wallets can connect as employees, view their real-time earnings, and withdraw their accrued salary, but they cannot perform HR functions. This mirrors real-world payroll systems where each organization controls its own payroll independently. If another organization wants to use PayStream, they can deploy their own contract and become the HR owner of their own payroll instance.
 
----
+PayStream is a real-time payroll streaming system built on HeLa Testnet. It allows HR to deposit HLUSD into a treasury and create continuous salary streams for employees. Instead of receiving salary once per month, employees earn HLUSD continuously in real time and can withdraw their earnings whenever they choose.
 
-# Tech Stack
-
-Backend
-Solidity, Hardhat, HeLa Testnet
-
-Frontend
-Next.js, ethers.js, MetaMask
-
-Blockchain
-HeLa Testnet, HLUSD native token
+All payroll logic is handled directly by a smart contract. There are no intermediaries. Tax is automatically deducted during withdrawals and stored in a tax vault that can later be claimed by the HR owner.
 
 ---
 
-# Project Structure
+## Tech Stack
 
+**Backend**
+
+- Solidity  
+- Hardhat  
+- HeLa Testnet  
+
+**Frontend**
+
+- Next.js  
+- ethers.js  
+- MetaMask  
+
+**Blockchain**
+
+- HeLa Testnet  
+- HLUSD native token  
+
+---
+
+## Project Structure
+
+```
 backend/contracts
-Contains the PayStream smart contract which manages treasury deposits, salary streaming, withdrawals, bonuses, and tax vault logic.
+```
+Contains the PayStream smart contract responsible for treasury management, salary streaming, withdrawals, and tax handling.
 
+```
 backend/scripts
-Contains the deployment script used to deploy the contract to HeLa Testnet.
+```
+Contains the deployment script used to deploy the smart contract.
 
+```
 backend/test
-Contains test files verifying core contract functionality including deposits, stream creation, and withdrawals.
+```
+Contains test files verifying deposits, stream creation, accrual, and withdrawals.
 
+```
 frontend/src
+```
 Contains the Next.js frontend application.
 
+```
 frontend/src/app
-Contains the main pages including role selection, HR dashboard, and employee dashboard.
+```
+Contains main pages including HR dashboard and employee dashboard.
 
+```
 frontend/src/utils
-Contains helper functions for wallet connection, contract interaction, and network handling.
+```
+Contains helper functions for contract interaction and wallet integration.
+
+```
+frontend/src/config
+```
+Contains deployed contract address configuration.
 
 ---
 
-# Environment Variables
+## Environment Variables
 
-Create a `.env` file inside the backend folder.
+Create a `.env` file inside the backend folder:
 
-Example:
-
+```
 HELA_PRIVATE_KEY=your_private_key_here
 HELA_RPC_URL=https://testnet-rpc.helachain.com
+```
 
 Use the private key of the wallet that will deploy the contract.
 
@@ -58,110 +87,148 @@ Do not commit the `.env` file.
 
 ---
 
-# Installation and Setup
+## Installation and Setup
 
 Clone the repository:
 
-git clone <repo-url>
+```bash
+git clone <your-repo-url>
 cd KRACKHACK
+```
 
 Install backend dependencies:
 
+```bash
 cd backend
 npm install
+```
 
 Compile the contract:
 
+```bash
 npx hardhat compile
+```
 
 Deploy the contract:
 
+```bash
 npx hardhat run scripts/deploy.ts --network helaTestnet
+```
 
-After deployment, copy the contract address and paste it into:
+Copy the deployed contract address and paste it into:
 
+```
 frontend/src/config/contract.js
+```
 
-Then start the frontend:
+Start the frontend:
 
+```bash
 cd ../frontend
 npm install
 npm run dev
+```
 
 Open in browser:
 
+```
 http://localhost:3000
+```
 
 or
 
+```
 http://localhost:8080
+```
 
 ---
 
-# How It Works
+## How It Works
 
-HR Flow
+### HR Flow
 
-• Connect MetaMask using the deployer wallet
-• Deposit HLUSD into the treasury
-• Create salary streams for employees
+- Connect MetaMask using deployer wallet  
+- Deposit HLUSD into treasury  
+- Create salary streams for employees  
+- Pause or manage streams  
+- Claim collected tax  
 
-Employee Flow
+### Employee Flow
 
-• Connect MetaMask using employee wallet
-• View real-time salary accrual
-• Withdraw earned HLUSD at any time
+- Connect MetaMask using employee wallet  
+- View real-time salary accrual  
+- Withdraw earnings anytime  
 
-Tax is automatically deducted and stored in the tax vault.
-
----
-
-# Live Deployment
-
-Network
-HeLa Testnet
-
-Chain ID
-666888
-
-Contract Address
-PASTE_DEPLOYED_CONTRACT_ADDRESS_HERE
+All accrual calculations happen on-chain.
 
 ---
 
-# Example Transactions
+## Live Deployment
 
-Deposit
-PASTE_TX_HASH
+**Live URL**  
+https://paystream-hela.vercel.app  
 
-Create Stream
-PASTE_TX_HASH
+**Network**  
+HeLa Testnet  
 
-Withdraw
-PASTE_TX_HASH
+**Chain ID**  
+666888  
+
+**Contract Address**  
+PASTE_YOUR_DEPLOYED_CONTRACT_ADDRESS  
 
 ---
 
-# Running Tests
+## Example Transactions
+
+**Deposit Transaction**  
+PASTE_DEPOSIT_TX_HASH  
+
+**Create Stream Transaction**  
+PASTE_STREAM_TX_HASH  
+
+**Withdraw Transaction**  
+PASTE_WITHDRAW_TX_HASH  
+
+---
+
+## Running Tests
 
 From backend folder:
 
+```bash
 cd backend
 npx hardhat test
+```
 
-Tests cover:
+Tests verify:
 
-• Treasury deposit
-• Stream creation
-• Salary accrual over time
-• Withdrawals and tax deduction
+- Treasury deposits  
+- Stream creation  
+- Salary accrual  
+- Withdrawals  
+- Tax deduction  
 
 ---
 
-# Notes
+## Key Features
+
+- Real-time salary streaming  
+- Native HLUSD payments  
+- Fully on-chain payroll logic  
+- Automatic tax deduction  
+- Secure smart contract ownership  
+- Decentralized payment flow  
+- Live frontend integration  
+
+---
+
+## Notes for Judges
 
 This project uses native HLUSD on HeLa Testnet.
 
-The frontend connects directly to the deployed smart contract using ethers.js.
+The frontend connects directly to the deployed smart contract using ethers.js and MetaMask.
 
-MetaMask must be connected to HeLa Testnet.
+Each contract deployment represents one organization's payroll system. Only the deploying wallet acts as HR, while employees interact using their own wallets.
+
+All logic and state are managed on-chain.
